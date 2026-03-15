@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>六段口令解锁</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", sans-serif;
+        }
+        body {
+            background: #f5fafe;
+            padding: 20px;
+        }
+        .box {
+            max-width: 400px;
+            margin: 20px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .tip {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+        input:focus {
+            border-color: #409eff;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #409eff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+        #result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 15px;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h2>六段口令解锁</h2>
+        
+        <div class="input-group">
+            <div class="tip">提示：两个字歌曲</div>
+            <input type="text" id="t1" placeholder="第一首歌曲">
+        </div>
+        
+        <div class="input-group">
+            <div class="tip">提示：q开头的歌曲</div>
+            <input type="text" id="t2" placeholder="第二首歌曲">
+        </div>
+        
+        <div class="input-group">
+            <div class="tip">提示：b开头的歌曲</div>
+            <input type="text" id="t3" placeholder="第三首歌曲">
+        </div>
+        
+        <div class="input-group">
+            <div class="tip">提示：大招台词</div>
+            <input type="text" id="t4" placeholder="第一段台词">
+        </div>
+        
+        <div class="input-group">
+            <div class="tip">提示：台词</div>
+            <input type="text" id="t5" placeholder="第二段台词">
+        </div>
+        
+        <div class="input-group">
+            <div class="tip">提示：是谁的台词</div>
+            <input type="text" id="t6" placeholder="角色名">
+        </div>
+
+        <button onclick="check()">验证解锁</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function check() {
+            let t1 = document.getElementById('t1').value.trim()
+            let t2 = document.getElementById('t2').value.trim()
+            let t3 = document.getElementById('t3').value.trim()
+            let t4 = document.getElementById('t4').value.trim()
+            let t5 = document.getElementById('t5').value.trim()
+            let t6 = document.getElementById('t6').value.trim()
+
+            // ========== 在这里改你的正确答案 ==========
+            let ans1 = "昔涟" // 两个字歌曲示例
+            let ans2 = "前前前世" // q开头歌曲示例
+            let ans3 = "不虚此行" // b开头歌曲示例
+            let ans4 = "煌煌威灵，遵吾敕命，斩无赦" // 大招台词（景元）
+            let ans5 = "我来觐见，我来添酒，我来占有。我为甘露赐下鸩毒，春种秋收，静待枯果满枝头。一切献给——琥珀王" // 第二段台词（翡翠）
+            let ans6 = "波提欧" // 台词所属角色
+            
+            let successText = "✅ 解锁成功！\n恭喜你解锁了第二周的内容，请将此页面解题给景晨"
+            // ========================================
+
+            if (t1 === ans1 && t2 === ans2 && t3 === ans3 && t4 === ans4 && t5 === ans5 && t6 === ans6) {
+                document.getElementById('result').innerText = successText
+            } else {
+                document.getElementById('result').innerText = "❌ 答案不正确，请重新输入"
+            }
+        }
+    </script>
+</body>
+</html>
